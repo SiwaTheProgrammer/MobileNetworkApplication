@@ -32,11 +32,23 @@ public class SimShopController implements SimShopListener {
         refresh();
     }
 
+    @Override
+    public void onPeriodChanged() {
+        refresh();
+    }
+
+    @Override
+    public void onStatTariffChanged() {
+        refresh();
+    }
+
     private void refresh() {
         List<SimSale> list = model.filtered(view.filterTariff(), view.filterName());
         view.showTable(list);
+
         int total = model.filtered("", "").size();
         view.showStatus(list.size(), total, model.revenue(list), model.average(list));
+
         view.showPeriodCount(model.countPeriod(list, view.statPeriod()));
         view.showTariffRevenue(model.revenueByTariff(list, view.statTariff()));
         view.showTop3(model.top3(list));
