@@ -74,24 +74,33 @@ public class SwingSimShopView extends JFrame implements SimShopView {
         gbc.insets = new Insets(2, 4, 2, 4);
         gbc.anchor = GridBagConstraints.WEST;
 
+        // Существующие поля (занимают колонки 0-5)
         addLabeled(form, gbc, 0, 0, "ФИО:", fullNameField);
         addLabeled(form, gbc, 0, 2, "Серия:", seriesField);
         addLabeled(form, gbc, 0, 4, "Номер:", numberField);
+
         addLabeled(form, gbc, 1, 0, "Код подразделения:", codeField);
         addLabeled(form, gbc, 1, 2, "Телефон:", phoneField);
         addLabeled(form, gbc, 1, 4, "Дата (dd.MM.yyyy):", dateField);
 
-        gbc.gridx = 2; gbc.gridy = 0;
+        // Сдвигаем "Тариф" в свободные колонки 6 и 7
+        gbc.gridx = 6; gbc.gridy = 0;
+        gbc.fill = GridBagConstraints.NONE;
         form.add(new JLabel("Тариф:"), gbc);
-        gbc.gridx = 3;
+
+        gbc.gridx = 7;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
         form.add(formTariffCombo, gbc);
 
-        gbc.gridx = 3; gbc.gridy = 1;
+        // Кнопку ставим под комбобоксом
+        gbc.gridx = 7; gbc.gridy = 1;
         gbc.anchor = GridBagConstraints.EAST;
+        gbc.fill = GridBagConstraints.NONE;
         form.add(addButton, gbc);
 
+        // Обновляем строку ошибок (gridwidth = 8, чтобы охватить все колонки)
         gbc.gridx = 0; gbc.gridy = 2;
-        gbc.gridwidth = 4;
+        gbc.gridwidth = 8;
         gbc.fill = GridBagConstraints.HORIZONTAL;
         errorLabel.setForeground(Color.RED);
         form.add(errorLabel, gbc);
@@ -202,11 +211,11 @@ public class SwingSimShopView extends JFrame implements SimShopView {
 
 
     private void wireListeners() {
-        addButton.addActionListener(e -> fire(SimShopListener::onAdd));
-        filterTariffCombo.addActionListener(e -> fire(SimShopListener::onFilterChanged));
-        filterNameField.addActionListener(e -> fire(SimShopListener::onFilterChanged));
-        statPeriodCombo.addActionListener(e -> fire(l -> l.onPeriodChanged()));
-        statTariffCombo.addActionListener(e -> fire(l -> l.onStatTariffChanged()));
+        addButton.addActionListener(_ -> fire(SimShopListener::onAdd));
+        filterTariffCombo.addActionListener(_ -> fire(SimShopListener::onFilterChanged));
+        filterNameField.addActionListener(_ -> fire(SimShopListener::onFilterChanged));
+        statPeriodCombo.addActionListener(_ -> fire(SimShopListener::onPeriodChanged));
+        statTariffCombo.addActionListener(_ -> fire(SimShopListener::onStatTariffChanged));
     }
 
     private void fire(java.util.function.Consumer<SimShopListener> action) {
@@ -343,9 +352,5 @@ public class SwingSimShopView extends JFrame implements SimShopView {
             };
         }
 
-        @Override
-        public boolean isCellEditable(int rowIndex, int columnIndex) {
-            return false;
-        }
     }
 }
